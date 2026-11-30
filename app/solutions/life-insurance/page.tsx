@@ -149,7 +149,19 @@ export default function LifeInsurancePage() {
               >
                 Review Your Coverage
               </BookingLink>
+
+              <a
+                href="/life-insurance-calculator/index.html"
+                className="header-cta hero-secondary-cta"
+              >
+                Compare Term Life Estimates
+              </a>
             </div>
+
+            <p className="insurance-trust-line">
+              Explore saved Transamerica sample premiums. Personalized quotes
+              require a licensed conversation.
+            </p>
 
             <p className="insurance-trust-line">
               Trusted by families, professionals, and business owners navigating
