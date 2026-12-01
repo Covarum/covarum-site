@@ -109,7 +109,7 @@
         <div class="difference" id="price-difference" hidden><strong id="difference-title"></strong><p id="difference-note"></p></div>
         <section class="sample-overview" id="carrier-shopping" aria-label="Compare options across carriers"><p style="font-size:1rem"><strong>We shop multiple carriers for you.</strong> These Transamerica estimates are a starting point. Covarum can compare life insurance options from multiple carriers to help find the right coverage, benefits and price for you.</p></section>
         <p class="result-disclaimer"><strong>Saved carrier estimates. Your final price depends on underwriting.</strong> Prices use monthly bank draft (PAC) and may change. “12 monthly payments” is monthly cost × 12, not an annual-pay quote.</p>
-        <div class="result-actions"><a class="cta" href="https://calendly.com/tara-covarum/30min" target="_blank" rel="noopener noreferrer" style="flex-direction:column;gap:3px"><span>Compare my options across carriers</span><small style="font-size:.8125rem;font-weight:400">Book a conversation with Tara</small></a><button class="copy-button" type="button" id="copy-button">Copy this comparison</button></div>
+        <div class="result-actions"><a class="cta" id="inquiry-link" href="https://api.leadconnectorhq.com/widget/form/IUIEFa9nf9SgFhmDrmBV?utm_source=covarum.com&amp;utm_medium=website&amp;utm_campaign=life_insurance_calculator&amp;utm_content=calculator_result" target="_blank" rel="noopener noreferrer" style="flex-direction:column;gap:3px"><span>Compare my options across carriers</span><small style="font-size:.8125rem;font-weight:400">Request a personalized quote from Tara</small></a><button class="copy-button" type="button" id="copy-button">Copy this comparison</button></div>
         <p class="copy-status" id="copy-status" role="status"></p>
         <div class="copy-fallback" id="copy-fallback" hidden><label for="comparison-text">Select and copy your comparison</label><textarea id="comparison-text" readonly></textarea></div>
       </section>
@@ -128,7 +128,7 @@
           <div class="source-product"><h3>Trendsetter® LB</h3><p id="lb-source-meta"></p><ul id="lb-assumptions"></ul><a id="lb-source-link" target="_blank" rel="noopener noreferrer">View the carrier quote source</a></div>
         </div>
         <ul><li>All premiums use the carrier’s Monthly-PAC payment option: monthly bank draft. The total for 12 monthly payments is calculated from that monthly amount; an annual-pay premium may differ.</li><li>Coverage mode compares equal face amounts and terms. Budget mode independently selects the largest available sample amount for each product; those amounts may differ, so no monthly price difference is shown.</li><li>The displayed rating classes are sample assumptions, not an assessment of your health. Other ages, health profiles, states and coverage amounts need a personalized quote.</li><li>The sample results apply to New Jersey. These Trendsetter products are not available in New York. Product, rider and benefit availability depends on state and policy terms.</li><li>Living benefits require a qualifying illness under the policy. Accelerating a benefit reduces the remaining death benefit and may reduce other policy values. The amount received is not calculated here.</li></ul>
-        <p>Your selections stay on this page. Copying a comparison saves text to your clipboard. The booking button opens Tara’s calendar.</p>
+        <p>Your selections stay on this page. Copying a comparison saves text to your clipboard. The comparison button opens Covarum’s short inquiry form so Tara can help with your next step.</p>
       </div>
     </details>
     <footer class="footer"><p>Covarum · Clarity over complexity.</p><p><a href="https://go.covarum.com/privacy-policy" target="_blank" rel="noopener noreferrer">Privacy policy</a></p></footer>
@@ -641,6 +641,16 @@ window.COVARUM_RATES = {
     (() => {
       'use strict';
       const $ = id => document.getElementById(id);
+      const inquiryLink = $('inquiry-link');
+      const inquiryBaseUrl = inquiryLink.href;
+      const inquiryUrl = new URL(inquiryBaseUrl);
+      const incomingAttribution = new URLSearchParams(window.location.search);
+      // Carry campaign attribution only. Calculator selections stay on this page.
+      for (const key of ['utm_source','utm_medium','utm_campaign','utm_content','utm_term']) {
+        const value = incomingAttribution.get(key)?.trim();
+        if (value) inquiryUrl.searchParams.set(key,value.slice(0,200));
+      }
+      inquiryLink.href = inquiryUrl.toString();
       const data = window.COVARUM_RATES;
       const state = {age:40,category:'female',term:20,coverageIndex:1,mode:'coverage',budget:35};
       const keys = ['super','lb'];
@@ -755,7 +765,7 @@ window.COVARUM_RATES = {
         const difference=differenceText();if(difference) lines.push('',difference,'Same selected coverage amount and term; review the quoted rating class for each product.');
         if(state.mode==='budget') lines.push('','Each product shows its largest available sample coverage within the budget. Coverage amounts may differ; no price difference is calculated.');
         lines.push('','Monthly samples at each coverage amount:');coverageChoices.forEach(coverage=>{lines.push(amount(coverage)+': '+keys.map(key=>{const rate=sample(key,coverage);return names[key]+' '+(rate===null?'unavailable':money(rate)+'/month');}).join(' | '));});
-        lines.push('','New Jersey sample results. Products are not available in New York. Living benefits have eligibility rules and reduce the remaining death benefit. The payout is less than the amount of death benefit accelerated.','Compare options across carriers with Tara: https://calendly.com/tara-covarum/30min');return lines.join('\n');
+        lines.push('','New Jersey sample results. Products are not available in New York. Living benefits have eligibility rules and reduce the remaining death benefit. The payout is less than the amount of death benefit accelerated.','Request a personalized comparison with Tara: '+inquiryBaseUrl);return lines.join('\n');
       }
       $('copy-button').addEventListener('click',async()=>{const text=comparisonText();try{if(!navigator.clipboard?.writeText)throw new Error('Clipboard unavailable');await navigator.clipboard.writeText(text);$('copy-status').textContent='Comparison copied to your clipboard.';}catch{$('comparison-text').value=text;$('copy-fallback').hidden=false;$('comparison-text').focus();$('comparison-text').select();$('copy-status').textContent='Your comparison is ready below. Select and copy the text.';}});
       let detailsWasOpen=false;window.addEventListener('beforeprint',()=>{detailsWasOpen=$('assumptions').open;$('assumptions').open=true;});window.addEventListener('afterprint',()=>{$('assumptions').open=detailsWasOpen;});
