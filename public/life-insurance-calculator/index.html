@@ -650,6 +650,11 @@ window.COVARUM_RATES = {
         const value = incomingAttribution.get(key)?.trim();
         if (value) inquiryUrl.searchParams.set(key,value.slice(0,200));
       }
+      // Preserve an incoming Meta click ID for GHL attribution; never create one.
+      const facebookClickId = incomingAttribution.get('fbclid');
+      if (facebookClickId && facebookClickId.length <= 2048 && !/[\s\u0000-\u001f\u007f]/u.test(facebookClickId)) {
+        inquiryUrl.searchParams.set('fbclid',facebookClickId);
+      }
       inquiryLink.href = inquiryUrl.toString();
       const data = window.COVARUM_RATES;
       const state = {age:40,category:'female',term:20,coverageIndex:1,mode:'coverage',budget:35};
