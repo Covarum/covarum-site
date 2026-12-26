@@ -38,6 +38,13 @@
     @media(max-width:360px){.product-grid{grid-template-columns:1fr}.product-card .price{font-size:3rem}.product-card .price-row{display:flex;min-height:60px}.product-card .per-month{display:inline}.product-card .result-facts{grid-template-columns:1fr 1fr}.product-card .result-facts div:last-child{display:flex}.product-tag{min-height:0;font-size:.875rem}.sample-class,.price-caption,.benefit-section h4,.benefit-section p,.estimate-date{font-size:.875rem}.mobile-product-prices{gap:9px}.mobile-product-prices strong{font-size:.94rem}.mobile-summary a{font-size:.75rem;padding:8px}.card-price-line{font-size:.8125rem}}
     @media print{.calculator{grid-template-columns:1fr}.controls{display:none}.results{position:static}.product-grid{grid-template-columns:1fr 1fr}.product-card{break-inside:avoid}.result-actions,.copy-status,.copy-fallback{display:none!important}.product-name,.product-eyebrow,.product-tag,.price-caption,.sample-class,.benefit-section h4,.benefit-section p,.estimate-date,.difference strong,.difference p,.result-disclaimer,.result-disclaimer strong,.sample-overview p,.sample-overview strong,.card-price-line,.card-price-line b,.benefit-note h2,.benefit-note p,.source-product h3,.source-product p{color:#17243b!important}.difference,.sample-overview,.benefit-note{background:white!important;border-color:#aaa}.source-products{grid-template-columns:1fr 1fr}.coverage-card .card-label{color:#17243b}.product-card .price{font-size:3rem}}
   </style>
+  <style>
+    #visit-choice:not([hidden]){display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:14px 0;padding:14px;background:var(--panel);border:1px solid var(--line);border-radius:12px;font-size:14px;line-height:1.45}
+    #visit-choice span{flex:1 1 360px}
+    #visit-choice a{color:var(--gold);text-decoration:underline}
+    #visit-choice button{background:transparent;color:white;border:1px solid var(--gold);padding:10px 16px;border-radius:9px;min-height:44px;cursor:pointer;font:inherit}
+    @media print{#visit-choice:not([hidden]){display:none}}
+  </style>
 </head>
 <body>
   <a class="skip" href="#calculator">Skip to calculator</a>
@@ -46,6 +53,11 @@
     <a class="header-link" href="https://www.covarum.com/solutions/life-insurance">Life insurance with Covarum</a>
   </div></header>
   <main class="wrap">
+    <aside id="visit-choice" hidden aria-label="Optional ad measurement">
+      <span>Allow Meta to use cookies and receive this page’s URL and browser details to measure this ad visit? You can use the calculator either way. <a href="https://go.covarum.com/privacy-policy" target="_blank" rel="noopener noreferrer">Privacy policy</a></span>
+      <button type="button" data-choice="decline">No thanks</button>
+      <button type="button" data-choice="allow">Allow once</button>
+    </aside>
     <section class="hero" aria-labelledby="page-title">
       <p class="eyebrow">A clearer place to start</p>
       <h1 id="page-title">Life insurance,<br><em>in real numbers.</em></h1>
@@ -775,6 +787,39 @@ window.COVARUM_RATES = {
       $('copy-button').addEventListener('click',async()=>{const text=comparisonText();try{if(!navigator.clipboard?.writeText)throw new Error('Clipboard unavailable');await navigator.clipboard.writeText(text);$('copy-status').textContent='Comparison copied to your clipboard.';}catch{$('comparison-text').value=text;$('copy-fallback').hidden=false;$('comparison-text').focus();$('comparison-text').select();$('copy-status').textContent='Your comparison is ready below. Select and copy the text.';}});
       let detailsWasOpen=false;window.addEventListener('beforeprint',()=>{detailsWasOpen=$('assumptions').open;$('assumptions').open=true;});window.addEventListener('afterprint',()=>{$('assumptions').open=detailsWasOpen;});
       render();
+    })();
+  </script>
+  <script>
+    (() => {
+      const notice = document.getElementById('visit-choice');
+      const query = new URLSearchParams(location.search);
+      if (window.top !== window || query.has('embed') || navigator.globalPrivacyControl || navigator.doNotTrack === '1') return;
+      if (!query.has('fbclid') && !/^(facebook|instagram|meta|fb|ig)$/i.test(query.get('utm_source') || '')) return;
+      // The pixel sees the page URL. Skip links with unexpected parameters or fragments.
+      if (location.hash || Array.from(query.keys()).some(k => !/^(fbclid|utm_(source|medium|campaign|content|term|id))$/.test(k))) return;
+      notice.hidden = false;
+      notice.addEventListener('click', event => {
+        const choice = event.target.dataset.choice;
+        if (!choice || notice.hidden) return;
+        notice.hidden = true;
+        if (choice !== 'allow' || window.fbq) return;
+        const pixel = '2382274572587623';
+        const queue = window.fbq = window._fbq = function() {
+          if (queue.callMethod) queue.callMethod.apply(queue, arguments);
+          else queue.queue.push(arguments);
+        };
+        queue.push = queue;
+        queue.loaded = true;
+        queue.version = '2.0';
+        queue.queue = [];
+        queue('set','autoConfig',false,pixel);
+        queue('init',pixel);
+        queue('trackSingle',pixel,'PageView');
+        const tag = document.createElement('script');
+        tag.async = true;
+        tag.src = 'https://connect.facebook.net/en_US/fbevents.js';
+        document.head.appendChild(tag);
+      });
     })();
   </script>
 </body>
