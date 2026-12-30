@@ -1,0 +1,10 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { createRequire } from "node:module";
+const require = createRequire(import.meta.url);
+const { resolveAssistantSource } = require("../public/clarity/referral.js");
+const site="www.covarum.com";
+const stored="chatgpt";
+test("direct assistant visits and guide-to-tools navigation",()=>{assert.equal(resolveAssistantSource("","https://chatgpt.com/c/example",null,null,site),"chatgpt");assert.equal(resolveAssistantSource("?utm_campaign=policy-review","https://www.covarum.com/clarity/guides/life-insurance-policy-review.html",stored,null,site),"chatgpt");});
+test("main site to guide and explicit source precedence",()=>{assert.equal(resolveAssistantSource("","https://www.covarum.com/retirement-planning",null,JSON.stringify({utm_source:"perplexity.ai"}),site),"perplexity");assert.equal(resolveAssistantSource("?utm_source=claude","https://chatgpt.com/",stored,null,site),"claude");assert.equal(resolveAssistantSource("?utm_source=newsletter","https://www.covarum.com/clarity/index.html",stored,null,site),"");});
+test("ordinary search, lookalike hosts and absent referrers are not assistant referrals",()=>{for(const ref of ["https://google.com/search","https://chatgpt.com.evil.example/","","ftp://chatgpt.com/file"])assert.equal(resolveAssistantSource("",ref,stored,null,site),"");assert.equal(resolveAssistantSource("","https://www.covarum.com/","", "{bad",site),"");assert.equal(resolveAssistantSource("","https://gemini.google.com/app",null,null,site),"gemini");});

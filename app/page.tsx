@@ -74,6 +74,15 @@ export default function Page() {
       <section className="section planning-home-feature">
         <div className="container"><div className="planning-feature"><div><span className="panel-label">Roth conversion planning</span><h2>Could a Roth conversion make sense before or during retirement?</h2><p>Explore how timing, taxes and retirement income may affect the decision.</p></div><a className="planning-text-link" href="/roth-conversions">Explore Roth Conversion Questions <span aria-hidden="true">↗</span></a></div></div>
       </section>
+      <section className="section" aria-labelledby="learning-guides">
+        <div className="container">
+          <div className="section-heading"><div className="panel-label">Start with the questions</div><h2 id="learning-guides">Financial clarity, one decision at a time.</h2></div>
+          <div className="services-grid services-grid-two">
+            <article className="service-card"><h3>Review your protection.</h3><p>Understand the responsibilities your coverage is meant to address and the questions to ask about an existing policy.</p><p><a className="planning-text-link" href="/clarity/guides/life-insurance-policy-review.html">Life insurance policy review checklist <span aria-hidden="true">↗</span></a></p><p><a className="planning-text-link" href="/clarity/guides/life-insurance-needs.html">Explore life insurance needs <span aria-hidden="true">↗</span></a></p></article>
+            <article className="service-card"><h3>Understand retirement income.</h3><p>Explore how expected income and expenses may fit together before deciding on next steps.</p><p><a className="planning-text-link" href="/clarity/guides/retirement-income-gap.html">Estimate your retirement income gap <span aria-hidden="true">↗</span></a></p><p><a className="planning-text-link" href="/clarity/index.html">Explore financial tools and guides <span aria-hidden="true">↗</span></a></p></article>
+          </div>
+        </div>
+      </section>
       <section id="contact" className="section section-bottom">
         <div className="container"><div className="cta-box">
           <div className="panel-label">Start here</div>

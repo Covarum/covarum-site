@@ -265,6 +265,8 @@ export default function LifeInsurancePage() {
             <p>
               We&apos;ll review it before recommending anything new.
             </p>
+            <p><a className="planning-text-link" href="/clarity/guides/life-insurance-policy-review.html">Read the policy review checklist <span aria-hidden="true">↗</span></a></p>
+            <p><a className="planning-text-link" href="/clarity/guides/life-insurance-needs.html">Explore how to estimate your coverage needs <span aria-hidden="true">↗</span></a></p>
           </div>
         </div>
       </section>
